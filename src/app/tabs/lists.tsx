@@ -13,6 +13,8 @@ import {
     Pressable,
 } from "react-native"
 
+import { SafeAreaView } from "react-native-safe-area-context"
+
 import { Dropdown } from "react-native-element-dropdown"
 
 import { Checkbox } from 'expo-checkbox'
@@ -152,178 +154,166 @@ export default function ListScreen() {
     ]
 
     return (
-        <ScrollView>
-            <Container>
-                <TextInput
-                    placeholder="Name"
-                    value={name}
-                    onChangeText={setName}
-                    style={styles.input}
-                />
-
-                <Dropdown
-                    style={styles.dropdown}
-                    placeholderStyle={styles.placeholderText}
-                    selectedTextStyle={styles.selectedText}
-
-                    data={classData}
-                    labelField="label"
-                    valueField="value"
-
-                    placeholder="Select class"
-                    value={className}
-
-                    onChange={(item) => {
-                        setClassName(item.value)
-                    }}
-                />
-
-                <TextInput
-                    placeholder="Strength"
-                    value={strength}
-                    keyboardType="numeric"
-                    onChangeText={setStrength}
-                    style={styles.input}
-                />
-
-                <Text>Choose image:</Text>
-
-                <View style={styles.images}>
-                    {images.map((img, index) => (
-                        <Pressable
-                            key={index}
-                            onPress={() => setSelectedImage(img)}
-                        >
-                            <Image
-                                source={{uri: img}}
-                                style={[
-                                    styles.image,
-                                    selectedImage === img && styles.selected,
-                                ]}
-                                resizeMode="contain"
-                            />
-                        </Pressable>
-                    ))}
-                </View>
-
-                <Button
-                    title="Add character"
-                    onPress={addCharacter}
-                />
-
-                <SectionList
-                    sections={characterSections}
-                    scrollEnabled={false}
-                    keyExtractor={(item) => item.id}
-
-                    renderSectionHeader={({section}) => (
-                        <Text style={styles.headerText}>
-                            {section.title}
-                        </Text>
-                    )}
-
-                    renderItem={({item}) => (
-                        <View style={styles.card}>
-                            <Image
-                                source={{uri: item.image}}
-                                style={styles.cardImage}
-                                resizeMode="contain"
-                            />
-
-                            <Text>Name: {item.name}</Text>
-                            <Text>Class: {item.className}</Text>
-                            <Text>Strength: {item.strength}</Text>
-                        </View>
-                    )}
-                />
-
-                {/* <FlatList
-                    numColumns={2}
-                    data={characters}
-                    scrollEnabled={false}
-                    keyExtractor={(item) => item.id}
-                    renderItem={({ item }) => (
-                        <View style={styles.card}>
-                            <Image
-                                source={{uri: item.image}}
-                                style={styles.cardImage}
-                                resizeMode="contain"
-                            />
-
-                            <Text>Name: {item.name}</Text>
-                            <Text>Class: {item.className}</Text>
-                            <Text>Strength: {item.strength}</Text>
-                        </View>
-                    )}
-                /> */}
-            </Container>
-            <Container>
-                <Image 
-                    source={{ 
-                        uri: 'https://ih1.redbubble.net/image.4563444355.3716/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.jpg' 
-                    }}
-                    style={styles.webImage}
-                    resizeMode="contain"
-                />
-            </Container>
-            <Container>
-                <View style={{
-                    flex: 1,
-                    flexDirection: 'row',
-                    gap: 10,
-                }}>
-                    <Checkbox
-                        value={checked}
-                        onValueChange={(value) => {
-                            setChecked(value)
-                            console.log(value)
-                        }}
-                        color={checked ? '#722b48' : undefined}
+        <SafeAreaView>
+            <ScrollView>
+                <Container>
+                    <TextInput
+                        placeholder="Name"
+                        value={name}
+                        onChangeText={setName}
+                        style={styles.input}
                     />
-                    <Text style={styles.label}>I agree with terms: </Text>
-                </View>
-            </Container>
-            <Container>
-                <Text style={styles.label}>Select option: </Text>
-                <Dropdown 
-                    style={[styles.dropdown, isFocus && { 
-                        borderLeftColor: '#3d1324',
-                        borderTopColor: '#3d1324',
-                    }]}
-                    placeholderStyle={styles.placeholderText}
-                    selectedTextStyle={styles.selectedText}
-                    placeholder={!isFocus ? 'Select item' : '...'}
-                    onFocus={() => setIsFocus(true)}
-                    onBlur={() => setIsFocus(false)}
-                    data={dropdownData}
-                    labelField={'label'}
-                    valueField={'value'}
-                    value={value}
-                    onChange={(item) => {
-                        setValue(item.value)
-                        console.log(item.value)
-                        setIsFocus(false)
-                    }}
-                />
-            </Container>
-            <Container>
-                <SectionList
-                    sections={data}
-                    scrollEnabled={false}
-                    renderItem={({item}) => (
-                        <View style={styles.itemRow}>
-                            <Text style={styles.itemText}>{item}</Text>
-                        </View>
-                    )}
-                    renderSectionHeader={({section: {title}}) => (
-                        <View style={styles.headerRow}>
-                            <Text style={styles.headerText}>{title}</Text>
-                        </View>
-                    )}
-                    keyExtractor={(item, index) => item + index}
-                />
-            </Container>
-        </ScrollView>
+                    <Dropdown
+                        style={styles.dropdown}
+                        placeholderStyle={styles.placeholderText}
+                        selectedTextStyle={styles.selectedText}
+                        data={classData}
+                        labelField="label"
+                        valueField="value"
+                        placeholder="Select class"
+                        value={className}
+                        onChange={(item) => {
+                            setClassName(item.value)
+                        }}
+                    />
+                    <TextInput
+                        placeholder="Strength"
+                        value={strength}
+                        keyboardType="numeric"
+                        onChangeText={setStrength}
+                        style={styles.input}
+                    />
+                    <Text>Choose image:</Text>
+                    <View style={styles.images}>
+                        {images.map((img, index) => (
+                            <Pressable
+                                key={index}
+                                onPress={() => setSelectedImage(img)}
+                            >
+                                <Image
+                                    source={{uri: img}}
+                                    style={[
+                                        styles.image,
+                                        selectedImage === img && styles.selected,
+                                    ]}
+                                    resizeMode="contain"
+                                />
+                            </Pressable>
+                        ))}
+                    </View>
+                    <Button
+                        title="Add character"
+                        onPress={addCharacter}
+                    />
+                    <SectionList
+                        sections={characterSections}
+                        scrollEnabled={false}
+                        keyExtractor={(item) => item.id}
+                        renderSectionHeader={({section}) => (
+                            <Text style={styles.headerText}>
+                                {section.title}
+                            </Text>
+                        )}
+                        renderItem={({item}) => (
+                            <View style={styles.card}>
+                                <Image
+                                    source={{uri: item.image}}
+                                    style={styles.cardImage}
+                                    resizeMode="contain"
+                                />
+                                <Text>Name: {item.name}</Text>
+                                <Text>Class: {item.className}</Text>
+                                <Text>Strength: {item.strength}</Text>
+                            </View>
+                        )}
+                    />
+                    {/* <FlatList
+                        numColumns={2}
+                        data={characters}
+                        scrollEnabled={false}
+                        keyExtractor={(item) => item.id}
+                        renderItem={({ item }) => (
+                            <View style={styles.card}>
+                                <Image
+                                    source={{uri: item.image}}
+                                    style={styles.cardImage}
+                                    resizeMode="contain"
+                                />
+                                <Text>Name: {item.name}</Text>
+                                <Text>Class: {item.className}</Text>
+                                <Text>Strength: {item.strength}</Text>
+                            </View>
+                        )}
+                    /> */}
+                </Container>
+                <Container>
+                    <Image
+                        source={{
+                            uri: 'https://ih1.redbubble.net/image.4563444355.3716/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.jpg'
+                        }}
+                        style={styles.webImage}
+                        resizeMode="contain"
+                    />
+                </Container>
+                <Container>
+                    <View style={{
+                        flex: 1,
+                        flexDirection: 'row',
+                        gap: 10,
+                    }}>
+                        <Checkbox
+                            value={checked}
+                            onValueChange={(value) => {
+                                setChecked(value)
+                                console.log(value)
+                            }}
+                            color={checked ? '#722b48' : undefined}
+                        />
+                        <Text style={styles.label}>I agree with terms: </Text>
+                    </View>
+                </Container>
+                <Container>
+                    <Text style={styles.label}>Select option: </Text>
+                    <Dropdown
+                        style={[styles.dropdown, isFocus && {
+                            borderLeftColor: '#3d1324',
+                            borderTopColor: '#3d1324',
+                        }]}
+                        placeholderStyle={styles.placeholderText}
+                        selectedTextStyle={styles.selectedText}
+                        placeholder={!isFocus ? 'Select item' : '...'}
+                        onFocus={() => setIsFocus(true)}
+                        onBlur={() => setIsFocus(false)}
+                        data={dropdownData}
+                        labelField={'label'}
+                        valueField={'value'}
+                        value={value}
+                        onChange={(item) => {
+                            setValue(item.value)
+                            console.log(item.value)
+                            setIsFocus(false)
+                        }}
+                    />
+                </Container>
+                <Container>
+                    <SectionList
+                        sections={data}
+                        scrollEnabled={false}
+                        renderItem={({item}) => (
+                            <View style={styles.itemRow}>
+                                <Text style={styles.itemText}>{item}</Text>
+                            </View>
+                        )}
+                        renderSectionHeader={({section: {title}}) => (
+                            <View style={styles.headerRow}>
+                                <Text style={styles.headerText}>{title}</Text>
+                            </View>
+                        )}
+                        keyExtractor={(item, index) => item + index}
+                    />
+                </Container>
+            </ScrollView>
+        </SafeAreaView>
     )
 }
 

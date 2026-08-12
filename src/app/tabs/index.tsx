@@ -12,6 +12,8 @@ import {
     TextInput,
 } from "react-native"
 
+import { SafeAreaView } from "react-native-safe-area-context";
+
 import { useState } from "react";
 import Container from "@/components/ui/container";
 
@@ -35,130 +37,132 @@ export default function HomeScreen() {
     const [text, setText] = useState('');
 
     return (
-        <ScrollView>
-            <View style={styles.mainContainer}>
-                <Text style={styles.welcomeText}>Welcome to React Native</Text>
-                <Container>
-                    <Text style={styles.headerText}>Buttons</Text>
-                    <Button
-                        color="#722b48"
-                        title="Button (Android)"
-                        onPress={() => Alert.alert('Warning!', 'You tapped this button.', [
-                            {
-                                text: 'Ok',
-                                onPress: () => ToastAndroid.showWithGravityAndOffset('You selected: Ok', ToastAndroid.LONG, ToastAndroid.BOTTOM, 1, 2),
-                                style: 'default'
-                            },
-                            {
-                                text: 'Cancel',
-                                onPress: () => ToastAndroid.show('You selected: Cancel', ToastAndroid.LONG),
-                                style: 'cancel'
+        <SafeAreaView>
+            <ScrollView>
+                <View style={styles.mainContainer}>
+                    <Text style={styles.welcomeText}>Welcome to React Native</Text>
+                    <Container>
+                        <Text style={styles.headerText}>Buttons</Text>
+                        <Button
+                            color="#722b48"
+                            title="Button (Android)"
+                            onPress={() => Alert.alert('Warning!', 'You tapped this button.', [
+                                {
+                                    text: 'Ok',
+                                    onPress: () => ToastAndroid.showWithGravityAndOffset('You selected: Ok', ToastAndroid.LONG, ToastAndroid.BOTTOM, 1, 2),
+                                    style: 'default'
+                                },
+                                {
+                                    text: 'Cancel',
+                                    onPress: () => ToastAndroid.show('You selected: Cancel', ToastAndroid.LONG),
+                                    style: 'cancel'
+                                }
+                            ])}
+                            />
+                        <TouchableOpacity
+                                style={styles.touchable}
+                                touchSoundDisabled={true}
+                                onPress={
+                                    () => console.log("Touchable pressed")
+                                }
+                                onLongPress={
+                                    () => setInterv(
+                                        setInterval(() => console.log('Button is still being pressed'), 1000)
+                                    )
+                                }
+                                onPressOut={
+                                    () => interval !== 0 ? clearInterval(interval) : console.log()
+                                }
+                            >
+                            <Text style={styles.touchableText}>Touchable</Text>
+                            {/* <Button
+                                title='Button in button'
+                                color='#ad8a18'
+                                onPress={
+                                    () => console.log('Button in button')
+                                }
+                            /> */}
+                        </TouchableOpacity>
+                        <Pressable
+                            onPress={
+                                () => console.log('Pressable was pressed')
                             }
-                        ])}
+                            style={
+                                ({pressed}) => [
+                                    styles.pressableBase,
+                                    pressed ? styles.pressablePressed : styles.pressableDefault
+                                ]
+                            }
+                            >
+                            <Text style={styles.touchableText}>Pressable</Text>
+                        </Pressable>
+                    </Container>
+                    <Container>
+                        <Text style={styles.headerText}>Inputs</Text>
+                        <TextInput
+                            style={styles.input}
+                            placeholder='Type something'
+                            onChangeText={setText}
+                            value={text}
+                            placeholderTextColor='#999'
                         />
-                    <TouchableOpacity
-                            style={styles.touchable}
-                            touchSoundDisabled={true}
-                            onPress={
-                                () => console.log("Touchable pressed")
-                            }
-                            onLongPress={
-                                () => setInterv(
-                                    setInterval(() => console.log('Button is still being pressed'), 1000)
-                                )
-                            }
-                            onPressOut={
-                                () => interval !== 0 ? clearInterval(interval) : console.log()
-                            }
-                        >
-                        <Text style={styles.touchableText}>Touchable</Text>
-                        {/* <Button
-                            title='Button in button'
-                            color='#ad8a18'
-                            onPress={
-                                () => console.log('Button in button')
-                            }
-                        /> */}
-                    </TouchableOpacity>
-                    <Pressable
-                        onPress={
-                            () => console.log('Pressable was pressed')
-                        }
-                        style={
-                            ({pressed}) => [
-                                styles.pressableBase,
-                                pressed ? styles.pressablePressed : styles.pressableDefault
-                            ]
-                        }
-                        >
-                        <Text style={styles.touchableText}>Pressable</Text>
-                    </Pressable>
-                </Container>
-                <Container>
-                    <Text style={styles.headerText}>Inputs</Text>
-                    <TextInput 
-                        style={styles.input}
-                        placeholder='Type something'
-                        onChangeText={setText}
-                        value={text}
-                        placeholderTextColor='#999'
-                    />
-                    <Text style={{
-                        color: 'gray',
-                        fontSize: 16,
-                    }}>&gt; {text}</Text>
-                </Container>
-                <View style={styles.flexContainer}>
-                    <Text style={styles.headerText}>Flex</Text>
-                    {Array.from({length: 48}, (_, i) => i).map((v, i) => (
-                        <View key={i} style={styles.card}>
-                            <Text style={{
-                                color: 'white',
-                                fontSize: 12,
-                                fontWeight: 'bold',
-                                letterSpacing: 3,
-                            }}>{i}# card</Text>
-                        </View>
-                    ))}
-                    <View style={styles.card}>
-                        <View style={{
-                            paddingVertical: 5,
-                            backgroundColor: '#26395c',
-                            width: '100%',
-                            height: '50%',
-                            borderTopLeftRadius: 6,
-                            borderTopRightRadius: 6,
-                        }}></View>
-                    </View>
-                </View>
-            
-                <Container>
-                    <Text style={styles.headerText}>FlatLists</Text>
-                    <FlatList
-                        data={data}
-                        keyExtractor={item => item.id}
-                        scrollEnabled={false}
-                        renderItem={({item}) => (
-                            <View style={styles.listItem}>
-                                <Text style={styles.listItemText}>
-                                    {item.title}
-                                </Text>
+                        <Text style={{
+                            color: 'gray',
+                            fontSize: 16,
+                        }}>&gt; {text}</Text>
+                    </Container>
+                    <View style={styles.flexContainer}>
+                        <Text style={styles.headerText}>Flex</Text>
+                        {Array.from({length: 48}, (_, i) => i).map((v, i) => (
+                            <View key={i} style={styles.card}>
+                                <Text style={{
+                                    color: 'white',
+                                    fontSize: 12,
+                                    fontWeight: 'bold',
+                                    letterSpacing: 3,
+                                }}>{i}# card</Text>
                             </View>
-                        )}
-                        ListEmptyComponent={
-                            <Text style={{
-                                fontSize: 16,
-                                textAlign: 'center',
-                                marginTop: 50,
-                                color: '#8e8e93',
-                            }}>
-                                List is empty
-                            </Text>
-                        }
-                    />
-                </Container>
-            </View>
-        </ScrollView>
+                        ))}
+                        <View style={styles.card}>
+                            <View style={{
+                                paddingVertical: 5,
+                                backgroundColor: '#26395c',
+                                width: '100%',
+                                height: '50%',
+                                borderTopLeftRadius: 6,
+                                borderTopRightRadius: 6,
+                            }}></View>
+                        </View>
+                    </View>
+            
+                    <Container>
+                        <Text style={styles.headerText}>FlatLists</Text>
+                        <FlatList
+                            data={data}
+                            keyExtractor={item => item.id}
+                            scrollEnabled={false}
+                            renderItem={({item}) => (
+                                <View style={styles.listItem}>
+                                    <Text style={styles.listItemText}>
+                                        {item.title}
+                                    </Text>
+                                </View>
+                            )}
+                            ListEmptyComponent={
+                                <Text style={{
+                                    fontSize: 16,
+                                    textAlign: 'center',
+                                    marginTop: 50,
+                                    color: '#8e8e93',
+                                }}>
+                                    List is empty
+                                </Text>
+                            }
+                        />
+                    </Container>
+                </View>
+            </ScrollView>
+        </SafeAreaView>
     )
 }
 
