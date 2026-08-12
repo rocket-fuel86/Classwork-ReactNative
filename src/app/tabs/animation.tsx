@@ -1,11 +1,10 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ScrollView, View, Text, StyleSheet, Animated, TouchableOpacity } from 'react-native';
-import { Drawer } from "expo-router/drawer";
 import { useNavigation } from "expo-router";
 import { DrawerNavigationProp } from "expo-router/drawer";
 import Container from "@/components/ui/container";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Entypo from '@expo/vector-icons/Entypo';
+import Entypo from '@react-native-vector-icons/entypo';
 
 export default function AnimateScreen() {
     const navigation = useNavigation<DrawerNavigationProp<any>>();

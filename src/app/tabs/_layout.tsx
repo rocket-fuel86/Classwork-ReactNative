@@ -93,6 +93,20 @@ const TabLayout = () => {
                         drawerIcon: ({color, size})=> <Entypo name="keyboard" size={size} color={color} />
                     }}
                 />
+                <Drawer.Screen
+                    name="contacts"
+                    options={{
+                        drawerLabel:'Contacts',
+                        drawerIcon: ({color, size})=> <MaterialDesign name="contacts" size={size} color={color} />
+                    }}
+                />
+                <Drawer.Screen
+                    name="avatar"
+                    options={{
+                        drawerLabel:'Avatar',
+                        drawerIcon: ({color, size})=> <FontAwesome name="file-image-o" size={size} color={color} />
+                    }}
+                />
             </Drawer>
         </GestureHandlerRootView>
         </SafeAreaProvider>

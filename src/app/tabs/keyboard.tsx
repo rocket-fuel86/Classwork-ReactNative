@@ -12,7 +12,8 @@ import {
 
 import PlatformLabel from "@/components/ui/platform-label";
 import { SafeAreaView } from "react-native-safe-area-context";
-const KeyboardScreen = ()=>{
+
+const KeyboardScreen = () => {
 
     const buttonColor = Platform.select({
         ios:'#bd5627',
@@ -27,31 +28,31 @@ const KeyboardScreen = ()=>{
     // }
     
     return(
-        <SafeAreaView style={{padding: 5, flex: 1}}>
+        <SafeAreaView style={{ padding: 5, flex: 1 }}>
             <KeyboardAvoidingView
                 style={styles.container}
                 behavior={Platform.OS === 'ios'? 'padding': 'height'}
             >
-                <TouchableWithoutFeedback onPress={()=>{Keyboard.dismiss()}}>
+                <TouchableWithoutFeedback onPress={() => { Keyboard.dismiss() }}>
                     <View
-                        style={styles.inner}
+                        style={ styles.inner }
                     >
-                        <View style={{flex: 1}}></View>
+                        <View style={{ flex: 1 }}></View>
                         <PlatformLabel></PlatformLabel>
-                        <Text>OS: {Platform.OS} Version: {Platform.Version}</Text>
+                        <Text>OS: {Platform.OS} Version: { Platform.Version }</Text>
                         <TextInput
-                            style={styles.input}
+                            style={ styles.input }
                             placeholder="Enter your email"
                             placeholderTextColor="#888"
                         />
                         <TextInput
-                            style={styles.input}
+                            style={ styles.input }
                             placeholder="Enter your password"
                             secureTextEntry
                             placeholderTextColor="#888"
                         />
-                       <TouchableOpacity style={[styles.button, {backgroundColor: buttonColor}]}>
-                        <Text style={styles.buttonText}>Login</Text>
+                       <TouchableOpacity style={[ styles.button, { backgroundColor: buttonColor } ]}>
+                        <Text style={ styles.buttonText }>Login</Text>
                        </TouchableOpacity>
                     </View>
                 </TouchableWithoutFeedback>
@@ -61,27 +62,27 @@ const KeyboardScreen = ()=>{
 }
 
 const styles = StyleSheet.create({
-    button:{
+    button: {
         backgroundColor:'#2b609e',
         paddingVertical: 10,
         alignItems: 'center',
         borderRadius: 8
     },
-    buttonText:{
+    buttonText: {
         color: '#ffffff',
         fontSize: 16
     },
-    container:{
+    container: {
         flex: 1,
         // borderWidth: 1
     },
-    inner:{
+    inner: {
         // borderWidth: 1,
         padding: 24,
         flex: 1,
         justifyContent: 'space-around'
     },
-    input:{
+    input: {
         height: 50,
         borderColor: "#ccc",
         borderWidth: 1,
