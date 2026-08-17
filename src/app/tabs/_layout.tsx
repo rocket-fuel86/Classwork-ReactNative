@@ -1,6 +1,7 @@
 import Entypo from '@react-native-vector-icons/entypo';
 import FontAwesome from '@react-native-vector-icons/fontawesome';
 import MaterialDesign from '@react-native-vector-icons/material-design-icons';
+import { MaterialIcons } from '@react-native-vector-icons/material-icons';
 import { Drawer, DrawerContentComponentProps, DrawerContentScrollView, DrawerItemList } from "expo-router/drawer";
 import { Text, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -98,6 +99,27 @@ const TabLayout = () => {
                     options={{
                         drawerLabel:'Tailwind',
                         drawerIcon: ({color, size})=> <MaterialDesign name="tailwind" size={size} color={color} />
+                    }}
+                />
+                <Drawer.Screen
+                    name="notifications"
+                    options={{
+                        drawerLabel:'Notifications',
+                        drawerIcon: ({color, size})=> <MaterialIcons name="notifications" size={size} color={color} />
+                    }}
+                />
+                <Drawer.Screen
+                    name="storage"
+                    options={{
+                        drawerLabel:'Storage',
+                        drawerIcon: ({color, size})=> <MaterialIcons name="storage" size={size} color={color} />
+                    }}
+                />
+                <Drawer.Screen
+                    name="database"
+                    options={{
+                        drawerLabel:'Database',
+                        drawerIcon: ({color, size})=> <MaterialDesign name="database" size={size} color={color} />
                     }}
                 />
             </Drawer>
