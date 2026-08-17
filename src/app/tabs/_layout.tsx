@@ -30,22 +30,8 @@ const TabLayout = () => {
                 swipeEdgeWidth: 100,
                 headerShown: false,
                 drawerStyle:{
-                    backgroundColor: '#fff',
                     width: '60%',
-                    // borderWidth: 0,
-                    borderColor: "#1f1f1f",
-                    borderRadius: 0,
-                    borderTopRightRadius: 0,
-                    borderBottomRightRadius: 0,
-                    padding: 0,
-                    margin: 0
                 },
-                drawerActiveTintColor: '#4b182d',
-                drawerActiveBackgroundColor: '#f19ec2',
-                drawerItemStyle:{
-                    borderRadius: 0,
-                    margin: 0
-                }
             }}
             >
                 <Drawer.Screen
@@ -105,6 +91,13 @@ const TabLayout = () => {
                     options={{
                         drawerLabel:'Avatar',
                         drawerIcon: ({color, size})=> <FontAwesome name="file-image-o" size={size} color={color} />
+                    }}
+                />
+                <Drawer.Screen
+                    name="windstyles"
+                    options={{
+                        drawerLabel:'Tailwind',
+                        drawerIcon: ({color, size})=> <MaterialDesign name="tailwind" size={size} color={color} />
                     }}
                 />
             </Drawer>

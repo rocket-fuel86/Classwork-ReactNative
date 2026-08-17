@@ -11,9 +11,11 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.cw1.rncourse",
       "permissions": [
         "android.permissions.READ_CONTACTS",
-        "android.permissions.WRITE_CONTACTS"
+        "android.permissions.WRITE_CONTACTS",
+        "android.permissions.POST_NOTIFICATIONS"
       ],
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
@@ -26,7 +28,8 @@
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "bundler": "metro"
     },
     "plugins": [
       "expo-router",
@@ -43,7 +46,14 @@
       "expo-image",
       "expo-status-bar",
       "expo-web-browser",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/favicon.png",
+          "color": "lightblue"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
