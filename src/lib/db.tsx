@@ -41,6 +41,7 @@ class DatabaseManager {
 
     async addProduct(title: string, price: number, description?: string): Promise<number> {
         if (!this.db) throw new Error('Db is not initialized')
+
         const result = await this.db.runAsync(
             'INSERT INTO products (id, title, price, description, created_at) VALUES(?, ?, ?, ?, ?)',
             [
@@ -53,6 +54,22 @@ class DatabaseManager {
         )
 
         return result.lastInsertRowId
+    }
+
+    async updateProduct(id: string, title: string, price: number, description?: string): Promise<void> {
+        if (!this.db) throw new Error('Db is not initialized')
+
+        await this.db.runAsync(
+            `UPDATE products
+            SET title = ?, price = ?, description = ?
+            WHERE id = ?`,
+            [
+                title,
+                price,
+                description ? description : null,
+                id
+            ]
+        )
     }
 
     async getAllProducts(showDeleted: boolean = false): Promise<Product[]> {

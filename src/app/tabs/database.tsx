@@ -18,6 +18,7 @@ const DatabaseScreen = () => {
     const [ price, setPrice ] = useState<string>('')
     const [ showDeleted, setShowDeleted ] = useState<boolean>(false)
     const [initialized, setInitialized] = useState(false)
+    const [editingId, setEditingId] = useState<string | null>(null)
 
     const [ products, setProducts ] = useState<Product[]>([])
 
@@ -53,6 +54,31 @@ const DatabaseScreen = () => {
         await loadProducts()
     }
 
+    const startEdit = (product: Product) => {
+        setEditingId(product.id)
+        setTitle(product.title)
+        setPrice(String(product.price))
+    }
+
+    const cancelEdit = () => {
+        setEditingId(null)
+        setTitle('')
+        setPrice('')
+    }
+
+    const updateProduct = async () => {
+        if (!editingId || !title.trim() || !price.trim()) return
+
+        await dbManager.updateProduct(
+            editingId,
+            title.trim(),
+            Number(price)
+        )
+
+        cancelEdit()
+        await loadProducts()
+    }
+
     const deleteProduct = async (id: string) => {
         await dbManager.deleteProduct(id)
         await loadProducts()
@@ -79,10 +105,24 @@ const DatabaseScreen = () => {
                     keyboardType="numeric"
                 />
 
-                <Button
-                    title="Create product"
-                    onPress={addProduct}
-                />
+                {editingId ? (
+                    <>
+                        <Button
+                            title="Save changes"
+                            onPress={updateProduct}
+                        />
+
+                        <Button
+                            title="Cancel"
+                            onPress={cancelEdit}
+                        />
+                    </>
+                ) : (
+                    <Button
+                        title="Create product"
+                        onPress={addProduct}
+                    />
+                )}
             </Container>
             <Container style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Text>Show deleted items</Text>
@@ -103,10 +143,17 @@ const DatabaseScreen = () => {
                             <Text style={styles.listItemPrice}>{item.price}</Text>
                             <Text>{new Date(item.created_at).toDateString()}</Text>
                             {item.deleted_at === null ? (
-                                <Button
-                                    title="Delete"
-                                    onPress={() => deleteProduct(item.id)}
-                                />
+                                <>
+                                    <Button
+                                        title="Edit"
+                                        onPress={() => startEdit(item)}
+                                    />
+
+                                    <Button
+                                        title="Delete"
+                                        onPress={() => deleteProduct(item.id)}
+                                    />
+                                </>
                             ) : (
                                 <Button
                                     title="Restore"

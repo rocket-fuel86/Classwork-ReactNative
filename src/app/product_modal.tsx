@@ -4,8 +4,6 @@ import {
     Button
 } from "react-native"
 
-import "../global.css"
-
 import { SafeAreaView } from "react-native-safe-area-context"
 
 import { useRouter, useLocalSearchParams } from "expo-router"
