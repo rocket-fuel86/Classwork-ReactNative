@@ -2,10 +2,13 @@ import Entypo from '@react-native-vector-icons/entypo';
 import FontAwesome from '@react-native-vector-icons/fontawesome';
 import MaterialDesign from '@react-native-vector-icons/material-design-icons';
 import { MaterialIcons } from '@react-native-vector-icons/material-icons';
+import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { Drawer, DrawerContentComponentProps, DrawerContentScrollView, DrawerItemList } from "expo-router/drawer";
-import { Text, View } from "react-native";
+import { ActivityIndicator, Text, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { useAuth } from '../../context/AuthContext';
+import { Redirect } from 'expo-router';
 
 const DrawerContent = (props: DrawerContentComponentProps)=>{
     return (
@@ -21,17 +24,31 @@ const DrawerContent = (props: DrawerContentComponentProps)=>{
 }
 
 const TabLayout = () => {
+    const {token, isLoading} = useAuth()
+    
+    if (isLoading) {
+        return (
+            <View>
+                <ActivityIndicator/>
+            </View>
+        )
+    }
+
+    if (!token) {
+        return <Redirect href={'/auth/login'}/>
+    }
+    
     return (
-         <SafeAreaProvider>
+        <SafeAreaProvider>
         <GestureHandlerRootView style={{flex: 1}}>
             <Drawer
             drawerContent={(props)=><DrawerContent {...props}/>}
             screenOptions={{
                 swipeEnabled: true,
                 swipeEdgeWidth: 100,
-                headerShown: false,
+                headerShown: true,
                 drawerStyle:{
-                    width: '60%',
+                    width: '70%',
                 },
             }}
             >
@@ -120,6 +137,20 @@ const TabLayout = () => {
                     options={{
                         drawerLabel:'Database',
                         drawerIcon: ({color, size})=> <MaterialDesign name="database" size={size} color={color} />
+                    }}
+                />
+                <Drawer.Screen
+                    name="rest"
+                    options={{
+                        drawerLabel:'Rest API',
+                        drawerIcon: ({color, size})=> <MaterialDesign name="api" size={size} color={color} />
+                    }}
+                />
+                <Drawer.Screen
+                    name="profile"
+                    options={{
+                        drawerLabel:'Profile',
+                        drawerIcon: ({color, size})=> <Ionicons name="person" size={size} color={color} />
                     }}
                 />
             </Drawer>
