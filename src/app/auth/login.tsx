@@ -3,20 +3,22 @@ import { useState } from "react";
 import { View, Text, TextInput, StyleSheet,Alert, ActivityIndicator, TouchableOpacity } from "react-native";
 
 const LoginScreen = ()=>{
-    const [username, setUsername] = useState('emilys');
-    const [password, setPassword] = useState('emilyspass');
-    const [loading, setLoading] = useState(false);
+    const [ username, setUsername ] = useState('emilys');
+    const [ password, setPassword ] = useState('emilyspass');
+    const [ loading, setLoading ] = useState(false);
 
-    const {login} = useAuth();
-    const handleLogin = async()=>{
+    const { login } = useAuth();
+    const handleLogin = async () => {
         if(!username || !password) return;
+
         setLoading(true);
-        try{
+        
+        try {
             await login(username, password);
         }
-        catch(error:any){
+        catch(error: any) {
             Alert.alert('Login failed', error.response?.data?.message)
-        } finally{
+        } finally {
             setLoading(false);
         }
     }
