@@ -1,75 +1,64 @@
-import { View, ActivityIndicator } from "react-native"
+import { View, ActivityIndicator } from "react-native";
 import { Slot, useRouter, useSegments } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { useEffect, useState } from "react";
-import { getPin } from "@/lib/storage";
+import { useEffect } from "react";
 
-const InitialLayout = ()=>{
+const InitialLayout = () => {
     const { token, isLoading } = useAuth();
     const segments = useSegments();
     const router = useRouter();
-    
-    const [pin, setPin] = useState<string | null | undefined>(undefined);
 
     useEffect(() => {
         if (isLoading) return;
 
-        const loadPin = async () => {
-            const storedPin = await getPin();
-            setPin(storedPin);
-        };
-
-        loadPin();
-    }, [isLoading]);
-
-    useEffect(()=>{
-        if (isLoading || pin === undefined) return;
-
         const inAuthGroup = segments[0] === "auth";
         const inPinScreen = segments[0] === "pin";
-        const inTabsGroup = segments[0] === "tabs";
 
-        if (!token && !inAuthGroup) {
-            router.replace("/auth/login");
-        }
-        if (token && !pin && !inPinScreen) {
-            router.replace("/pin");
+        if (!token) {
+            if (!inAuthGroup) {
+                router.replace("/auth/login");
+            }
             return;
         }
-        if (token && pin && !inPinScreen && !inTabsGroup) {
-            router.replace("/pin");
-            return;
-        } else if(token && inAuthGroup){
+
+        // Авторизован — если не на PIN и не в tabs,
+        // PIN-экран сам решит, создавать его или вводить.
+        if (!inPinScreen && segments[0] !== "tabs") {
             router.replace("/pin");
         }
-    }, [token, pin, isLoading, segments]);
-        if (isLoading || pin === undefined) {
-            return (
-                <View style={{
-                    flex:1,
-                    justifyContent: 'center',
-                    alignItems: 'center'
-                }}>
-                    <ActivityIndicator size={"large"} color="#6e0e36" />
-                </View>
-            )
-        }
-       return <Slot/>;
-}
 
+    }, [token, isLoading, segments]);
 
-const RootLayout = () => {
+    if (isLoading) {
+        return (
+            <View
+                style={{
+                    flex: 1,
+                    justifyContent: "center",
+                    alignItems: "center",
+                }}
+            >
+                <ActivityIndicator
+                    size="large"
+                    color="#6e0e36"
+                />
+            </View>
+        );
+    }
+
+    return <Slot />;
+};
+
+export default function RootLayout() {
     return (
         <GestureHandlerRootView style={{ flex: 1 }}>
             <SafeAreaProvider>
                 <AuthProvider>
-                    <InitialLayout/>
+                    <InitialLayout />
                 </AuthProvider>
             </SafeAreaProvider>
         </GestureHandlerRootView>
-    )
+    );
 }
-
-export default RootLayout;

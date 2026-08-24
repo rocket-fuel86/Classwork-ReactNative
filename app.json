@@ -8,14 +8,22 @@
     "scheme": "cw1",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.cw1.rncourse",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.cw1.rncourse",
       "permissions": [
         "android.permissions.READ_CONTACTS",
         "android.permissions.WRITE_CONTACTS",
-        "android.permissions.POST_NOTIFICATIONS"
+        // "android.permissions.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
       ],
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
@@ -47,19 +55,26 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-font",
-      [
-        "expo-notifications",
-        {
-          "icon": "./assets/images/favicon.png",
-          "color": "lightblue"
-        }
-      ],
+      // [
+      //   "expo-notifications",
+      //   {
+      //     "icon": "./assets/images/favicon.png",
+      //     "color": "lightblue"
+      //   }
+      // ],
       "expo-sqlite",
       "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "487d29fa-6456-4663-8047-deed67f6fb57"
+      }
+    },
+    "owner": "rockel-fuel01s-team"
   }
 }

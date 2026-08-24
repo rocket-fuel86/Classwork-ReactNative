@@ -1,10 +1,10 @@
 import {
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-  TouchableOpacity,
-  Alert,
+    View,
+    Text,
+    TextInput,
+    StyleSheet,
+    TouchableOpacity,
+    Alert,
 } from "react-native";
 
 import { useEffect, useState } from "react";
@@ -12,26 +12,22 @@ import { useRouter } from "expo-router";
 
 import { getPin, savePin } from "@/lib/storage";
 
-const PinScreen = () => {
+export default function PinScreen() {
     const router = useRouter();
 
     const [pin, setPin] = useState("");
     const [savedPin, setSavedPin] = useState<string | null>(null);
-    const [isCreating, setIsCreating] = useState(false);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const loadPin = async () => {
+        const load = async () => {
             const storedPin = await getPin();
 
-            if (storedPin) {
-                setSavedPin(storedPin);
-                setIsCreating(false);
-            } else {
-                setIsCreating(true);
-            }
+            setSavedPin(storedPin);
+            setLoading(false);
         };
 
-        loadPin();
+        load();
     }, []);
 
     const handlePin = async () => {
@@ -40,19 +36,36 @@ const PinScreen = () => {
             return;
         }
 
-        if (isCreating) {
+        // PIN ещё не существует → создаём
+        if (!savedPin) {
             await savePin(pin);
-            router.replace("/tabs/profile");
+
+            router.replace("/tabs");
             return;
         }
 
+        // PIN существует → проверяем
         if (pin === savedPin) {
-            router.replace("/tabs/profile");
+            router.replace("/tabs");
         } else {
             setPin("");
-            Alert.alert("Error", "Invalid PIN");
+
+            Alert.alert(
+                "Error",
+                "Invalid PIN"
+            );
         }
     };
+
+    if (loading) {
+        return (
+            <View style={styles.container}>
+                <Text>Loading...</Text>
+            </View>
+        );
+    }
+
+    const isCreating = !savedPin;
 
     return (
         <View style={styles.container}>
@@ -62,8 +75,8 @@ const PinScreen = () => {
 
             <Text style={styles.subtitle}>
                 {isCreating
-                ? "PIN will secure access to app"
-                : "Enter PIN to continue"}
+                    ? "PIN will secure access to app"
+                    : "Enter PIN to continue"}
             </Text>
 
             <TextInput
@@ -77,10 +90,13 @@ const PinScreen = () => {
                 keyboardType="number-pad"
                 secureTextEntry
                 maxLength={4}
-                placeholder="****"
+                placeholder="••••"
             />
 
-            <TouchableOpacity style={styles.button} onPress={handlePin}>
+            <TouchableOpacity
+                style={styles.button}
+                onPress={handlePin}
+            >
                 <Text style={styles.buttonText}>
                     {isCreating ? "Save PIN" : "Unlock"}
                 </Text>
@@ -132,5 +148,3 @@ const styles = StyleSheet.create({
         fontWeight: "bold",
     },
 });
-
-export default PinScreen
