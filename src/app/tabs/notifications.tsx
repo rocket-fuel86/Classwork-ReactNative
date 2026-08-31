@@ -12,7 +12,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import * as Notifications from "expo-notifications";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "expo-router";
-import Ionicons from "@react-native-vector-icons/ionicons";
 
 Notifications.setNotificationHandler({
     handleNotification: async () => ({
@@ -263,12 +262,6 @@ export default function NotificationScreen() {
     return (
         <SafeAreaView style={styles.container} edges={["bottom"]}>
             <View style={styles.section}>
-                <Text style={styles.sectionTitle}>Месенджер (імітація)</Text>
-                <Text style={styles.hint}>
-                    Натисни на чат — відкриється модальне вікно. Або увімкни
-                    випадкові повідомлення і натисни на сповіщення.
-                </Text>
-
                 <FlatList
                     data={chats}
                     keyExtractor={(item) => item.id}
@@ -300,28 +293,17 @@ export default function NotificationScreen() {
                                     {item.lastMessage}
                                 </Text>
                             </View>
-                            <Ionicons
-                                name="chevron-forward"
-                                size={20}
-                                color="#999"
-                            />
                         </TouchableOpacity>
                     )}
                 />
 
-                <TouchableOpacity
-                    style={[
-                        styles.simBtn,
-                        isSimulating && styles.simBtnActive,
-                    ]}
+                <Button
                     onPress={startRandomSimulation}
-                >
-                    <Text style={styles.simBtnText}>
-                        {isSimulating
+                    title={isSimulating
                             ? "Stop random notifications"
                             : "Start random notifications"}
-                    </Text>
-                </TouchableOpacity>
+                    color="#6e0e36"
+                />
             </View>
 
             <View style={styles.divider} />
