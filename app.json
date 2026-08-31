@@ -19,7 +19,7 @@
       "permissions": [
         "android.permissions.READ_CONTACTS",
         "android.permissions.WRITE_CONTACTS",
-        // "android.permissions.POST_NOTIFICATIONS",
+        "android.permissions.POST_NOTIFICATIONS",
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.FOREGROUND_SERVICE",
@@ -44,7 +44,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#741B7C",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
@@ -55,15 +55,16 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-font",
-      // [
-      //   "expo-notifications",
-      //   {
-      //     "icon": "./assets/images/favicon.png",
-      //     "color": "lightblue"
-      //   }
-      // ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/favicon.png",
+          "color": "#6d0d31f5"
+        }
+      ],
       "expo-sqlite",
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,

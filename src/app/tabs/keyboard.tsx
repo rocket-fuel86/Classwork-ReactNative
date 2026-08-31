@@ -13,8 +13,7 @@ import {
 import PlatformLabel from "@/components/ui/platform-label";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const KeyboardScreen = () => {
-
+export default function KeyboardScreen() {
     const buttonColor = Platform.select({
         ios:'#bd5627',
         android: '#2ca14add',
@@ -91,5 +90,3 @@ const styles = StyleSheet.create({
         marginBottom: 12
     }
 })
-
-export default KeyboardScreen;

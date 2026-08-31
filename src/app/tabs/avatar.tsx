@@ -5,7 +5,8 @@ import * as FileSystem from 'expo-file-system';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useEffect, useState } from "react";
-const AvatarScreen = () => {
+
+export default function AvatarScreen() {
     const STORAGE_KEY = 'user_avatar';
     const[savedImageUri, setSavedImageUri] = useState<string|null>(null);
 
@@ -90,4 +91,3 @@ const styles = StyleSheet.create({
         height:250
     }
 })
-export default AvatarScreen;

@@ -18,7 +18,7 @@ interface Post {
     body: string,
 }
 
-const RestScreen = () => {
+export default function RestScreen() {
     const [ posts, setPosts ] = useState<Post[]>([])
 
     const [userId, setUserId] = useState<string>('')
@@ -125,5 +125,3 @@ const styles = StyleSheet.create({
     listItemText: {fontSize: 20, fontWeight: 'bold'},
     listItemBody: {fontSize: 17}
 })
-
-export default RestScreen

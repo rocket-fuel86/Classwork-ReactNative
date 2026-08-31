@@ -12,7 +12,7 @@ interface UserData {
     lastName: string;
 }
 
-const ProfileScreen = () => {
+export default function ProfileScreen() {
     const { logout } = useAuth();
     const [userData, setUserData] = useState<UserData>();
     const [loading, setLoading] = useState(true);
@@ -50,5 +50,3 @@ const styles = StyleSheet.create({
     profileCard: { backgroundColor: '#f0f0f0', padding: 15, borderRadius: 8, marginBottom: 20, width: '100%' },
     info: { fontSize: 16, marginBottom: 5 },
 });
-
-export default ProfileScreen;

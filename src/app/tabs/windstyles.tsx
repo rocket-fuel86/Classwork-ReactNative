@@ -7,7 +7,7 @@ import '@/global.css'
 
 import { SafeAreaView } from "react-native-safe-area-context"
 
-const TailwindScreen = () => {
+export default function TailwindScreen() {
     return (
         <SafeAreaView className="flex-1">
             <View className="animate-spin flex-1 items-center justify-center">
@@ -18,5 +18,3 @@ const TailwindScreen = () => {
         </SafeAreaView>
     )
 }
-
-export default TailwindScreen

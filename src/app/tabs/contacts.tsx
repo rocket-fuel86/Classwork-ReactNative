@@ -6,7 +6,9 @@ import * as SMS from 'expo-sms';
 import * as Linking from "expo-linking";
 import { Contact, ContactField } from "expo-contacts";
 import { useEffect, useState } from "react";
-const ContactScreen = () => {
+
+
+export default function ContactScreen() {
     const [contacts, setContacts] = useState<Contacts.PartialContactDetails<(Contacts.ContactField.FULL_NAME | Contacts.ContactField.PHONES)[]>[]>([]);
 
     const [contactPermisionStatus, setContactPermisionStatus] = useState<Contacts.PermissionStatus>();
@@ -110,4 +112,3 @@ const styles = StyleSheet.create({
         color: 'white'
     }
 })
-export default ContactScreen;

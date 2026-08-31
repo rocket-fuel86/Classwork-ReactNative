@@ -17,7 +17,7 @@ interface User {
     surname: string,
 }
 
-const StorageScreen = () => {
+export default function StorageScreen() {
     const [ user, setUser ] = useState<User>()
 
     const [ name, setName ] = useState<string>('')
@@ -94,5 +94,3 @@ const styles = StyleSheet.create({
         marginVertical: 10,
     }
 })
-
-export default StorageScreen

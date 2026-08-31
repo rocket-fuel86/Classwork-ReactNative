@@ -13,7 +13,7 @@ import { useState, useEffect, } from 'react'
 import Container from '@/components/ui/container'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
-const DatabaseScreen = () => {
+export default function DatabaseScreen() {
     const [ title, setTitle ] = useState<string>('')
     const [ price, setPrice ] = useState<string>('')
     const [ showDeleted, setShowDeleted ] = useState<boolean>(false)
@@ -187,5 +187,3 @@ const styles = StyleSheet.create({
     listItemText: { fontSize: 20, fontWeight: 'bold' },
     listItemPrice: { fontSize: 17, fontWeight: 'bold', color: 'lightgreen' }
 })
-
-export default DatabaseScreen

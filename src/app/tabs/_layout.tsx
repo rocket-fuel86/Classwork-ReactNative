@@ -10,7 +10,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useAuth } from '../../context/AuthContext';
 import { Redirect } from 'expo-router';
 
-const DrawerContent = (props: DrawerContentComponentProps)=>{
+function DrawerContent(props: DrawerContentComponentProps) {
     return (
         <View style={{flex:1, marginTop: 60, marginBottom: 60, padding: 5}}>
             <DrawerContentScrollView {...props} contentContainerStyle={{paddingTop:0}}>
@@ -23,7 +23,7 @@ const DrawerContent = (props: DrawerContentComponentProps)=>{
     )
 }
 
-const TabLayout = () => {
+export default function TabLayout() {
     const {token, isLoading} = useAuth()
     
     if (isLoading) {
@@ -189,6 +189,3 @@ const TabLayout = () => {
         // </Tabs>
     )
 }
-
-
-export default TabLayout;

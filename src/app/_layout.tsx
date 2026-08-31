@@ -1,11 +1,11 @@
 import { View, ActivityIndicator } from "react-native";
-import { Slot, useRouter, useSegments } from "expo-router";
+import { Stack, useRouter, useSegments } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useEffect } from "react";
 
-const InitialLayout = () => {
+function InitialLayout() {
     const { token, isLoading } = useAuth();
     const segments = useSegments();
     const router = useRouter();
@@ -14,7 +14,6 @@ const InitialLayout = () => {
         if (isLoading) return;
 
         const inAuthGroup = segments[0] === "auth";
-        const inPinScreen = segments[0] === "pin";
 
         if (!token) {
             if (!inAuthGroup) {
@@ -23,9 +22,10 @@ const InitialLayout = () => {
             return;
         }
 
-        // Авторизован — если не на PIN и не в tabs,
+        // Авторизован — если не на PIN и не в tabs / modal routes,
         // PIN-экран сам решит, создавать его или вводить.
-        if (!inPinScreen && segments[0] !== "tabs") {
+        const allowed = ["tabs", "pin", "chat_modal", "product_modal", "auth"];
+        if (!allowed.includes(segments[0] as string)) {
             router.replace("/pin");
         }
 
@@ -48,8 +48,23 @@ const InitialLayout = () => {
         );
     }
 
-    return <Slot />;
-};
+    return (
+        <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="index" />
+            <Stack.Screen name="pin" />
+            <Stack.Screen name="auth" />
+            <Stack.Screen name="tabs" />
+            <Stack.Screen
+                name="product_modal"
+                options={{ presentation: "modal", headerShown: false }}
+            />
+            <Stack.Screen
+                name="chat_modal"
+                options={{ presentation: "modal", headerShown: false }}
+            />
+        </Stack>
+    );
+}
 
 export default function RootLayout() {
     return (
